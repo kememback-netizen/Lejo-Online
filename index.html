@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 Discor-BOT - Servidor Completo</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/gif" href="https://i.postimg.cc/rySGS5DD/dev.gif">
+    
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ============================================
+                   RESET E BASE
+                ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #0b0b0b;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ============================================
+                   FUNDO COM BOTS CAINDO
+                ============================================ */
+        .bots-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bot-particle {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.06;
+            animation: fallBot 25s infinite linear;
+            color: #cc0000;
+        }
+
+        .bot-particle:nth-child(1) { left: 5%; animation-duration: 22s; font-size: 3rem; animation-delay: 0s; }
+        .bot-particle:nth-child(2) { left: 12%; animation-duration: 18s; animation-delay: -3s; font-size: 2.5rem; }
+        .bot-particle:nth-child(3) { left: 20%; animation-duration: 25s; animation-delay: -5s; font-size: 3.5rem; }
+        .bot-particle:nth-child(4) { left: 28%; animation-duration: 20s; animation-delay: -7s; font-size: 2rem; }
+        .bot-particle:nth-child(5) { left: 36%; animation-duration: 23s; animation-delay: -2s; font-size: 4rem; }
+        .bot-particle:nth-child(6) { left: 44%; animation-duration: 19s; animation-delay: -9s; font-size: 2.8rem; }
+        .bot-particle:nth-child(7) { left: 52%; animation-duration: 21s; animation-delay: -4s; font-size: 3.2rem; }
+        .bot-particle:nth-child(8) { left: 60%; animation-duration: 24s; animation-delay: -6s; font-size: 2.2rem; }
+        .bot-particle:nth-child(9) { left: 68%; animation-duration: 17s; animation-delay: -8s; font-size: 3.8rem; }
+        .bot-particle:nth-child(10) { left: 76%; animation-duration: 26s; animation-delay: -1s; font-size: 2.6rem; }
+        .bot-particle:nth-child(11) { left: 84%; animation-duration: 16s; animation-delay: -10s; font-size: 1.8rem; }
+        .bot-particle:nth-child(12) { left: 92%; animation-duration: 28s; animation-delay: -11s; font-size: 4.5rem; }
+        .bot-particle:nth-child(13) { left: 8%; animation-duration: 30s; animation-delay: -12s; font-size: 2rem; }
+        .bot-particle:nth-child(14) { left: 48%; animation-duration: 27s; animation-delay: -13s; font-size: 3rem; }
+        .bot-particle:nth-child(15) { left: 70%; animation-duration: 29s; animation-delay: -14s; font-size: 2.4rem; }
+
+        @keyframes fallBot {
+            0% {
+                transform: translateY(-10vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.06;
+            }
+            90% {
+                opacity: 0.06;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* ============================================
+                   CONTAINER PRINCIPAL
+                ============================================ */
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(17, 17, 17, 0.95);
+            border: 2px solid #cc0000;
+            border-radius: 48px 48px 32px 32px;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 20px 40px rgba(200, 0, 0, 0.25), 0 0 0 1px #cc000066 inset;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(10px);
+        }
+
+        .container:hover {
+            box-shadow: 0 25px 50px rgba(200, 0, 0, 0.35), 0 0 0 2px #cc0000aa inset;
+        }
+
+        /* ============================================
+                   HEADER
+                ============================================ */
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #cc0000;
+            padding-bottom: 1.8rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .header::after {
+            content: "⚡";
+            position: absolute;
+            right: 1rem;
+            bottom: -1.2rem;
+            font-size: 2.2rem;
+            opacity: 0.5;
+            color: #cc0000;
+            transform: rotate(15deg);
+            animation: lightning 2s infinite;
+        }
+
+        .header::before {
+            content: "⚡";
+            position: absolute;
+            left: 1rem;
+            bottom: -1.2rem;
+            font-size: 2.2rem;
+            opacity: 0.5;
+            color: #cc0000;
+            transform: rotate(-15deg) scaleX(-1);
+            animation: lightning 2s infinite;
+            animation-delay: 0.3s;
+        }
+
+        @keyframes lightning {
+            0%, 90%, 100% { opacity: 0.5; transform: rotate(15deg) scale(1); }
+            95% { opacity: 1; transform: rotate(15deg) scale(1.3); }
+        }
+
+        .header::before {
+            animation-name: lightningLeft;
+        }
+
+        @keyframes lightningLeft {
+            0%, 90%, 100% { opacity: 0.5; transform: rotate(-15deg) scaleX(-1) scale(1); }
+            95% { opacity: 1; transform: rotate(-15deg) scaleX(-1) scale(1.3); }
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .logo-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid #cc0000;
+            object-fit: cover;
+            box-shadow: 0 0 30px rgba(204, 0, 0, 0.3);
+            animation: logoPulse 3s infinite;
+            transition: transform 0.3s;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 0 50px rgba(204, 0, 0, 0.6);
+        }
+
+        @keyframes logoPulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(204, 0, 0, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(204, 0, 0, 0.6); }
+        }
+
+        .brand-name {
+            font-size: 3.5rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+            background: linear-gradient(145deg, #ffffff 0%, #f0f0f0 40%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .subtitle {
+            color: #f0f0f0;
+            font-size: 1rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            background: #1a1a1a;
+            display: inline-block;
+            padding: 0.4rem 2rem;
+            border-radius: 60px;
+            border: 1px solid #cc0000;
+            margin-top: 0.6rem;
+            text-transform: uppercase;
+            animation: glowText 3s infinite;
+        }
+
+        @keyframes glowText {
+            0%, 100% { border-color: #cc0000; box-shadow: 0 0 10px rgba(204, 0, 0, 0.2); }
+            50% { border-color: #ff3333; box-shadow: 0 0 20px rgba(204, 0, 0, 0.4); }
+        }
+
+        .subtitle span {
+            color: #ff3b3b;
+            font-weight: 600;
+        }
+
+        /* ============================================
+                   PÁGINAS
+                ============================================ */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ============================================
+                   LOGIN / REGISTRO
+                ============================================ */
+        .auth-container {
+            max-width: 420px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        .auth-container h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-container p {
+            text-align: center;
+            color: #aaa;
+            margin-bottom: 2rem;
+        }
+
+        .auth-container form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .auth-container input {
+            padding: 14px 18px;
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .auth-container input:focus {
+            border-color: #cc0000;
+            box-shadow: 0 0 0 2px rgba(204, 0, 0, 0.2);
+        }
+
+        .auth-container input::placeholder {
+            color: #555;
+        }
+
+        .auth-container .btn-primary {
+            padding: 14px;
+            background: #cc0000;
+            border: none;
+            border-radius: 60px;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 0 #660000;
+        }
+
+        .auth-container .btn-primary:hover {
+            background: #dd1111;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #660000;
+        }
+
+        .auth-container .btn-primary:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #660000;
+        }
+
+        .auth-container .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #660000;
+        }
+
+        .auth-container .auth-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #aaa;
+        }
+
+        .auth-container .auth-link a {
+            color: #cc0000;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .auth-container .auth-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* ============================================
+                   DASHBOARD
+                ============================================ */
+        .dashboard {
+            display: flex;
+            gap: 20px;
+            min-height: 500px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            flex-shrink: 0;
+            background: #111;
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid #2a2a2a;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .sidebar .user-info {
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .sidebar .user-info img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 3px solid #cc0000;
+            margin-bottom: 8px;
+        }
+
+        .sidebar .user-info h3 {
+            color: #fff;
+            font-size: 1.1rem;
+        }
+
+        .sidebar .user-info .status {
+            display: inline-block;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            background: #00cc66;
+            color: #000;
+        }
+
+        .sidebar .online-users h4 {
+            color: #aaa;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .sidebar .online-users .user-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            color: #ccc;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .sidebar .online-users .user-item:hover {
+            background: #2a2a2a;
+        }
+
+        .sidebar .online-users .user-item .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #00cc66;
+            flex-shrink: 0;
+        }
+
+        .sidebar .btn-call,
+        .sidebar .btn-screen,
+        .sidebar .btn-logout {
+            padding: 10px;
+            border: none;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            width: 100%;
+        }
+
+        .sidebar .btn-call {
+            background: #cc0000;
+            color: #fff;
+            box-shadow: 0 4px 0 #660000;
+        }
+
+        .sidebar .btn-call:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #660000;
+        }
+
+        .sidebar .btn-screen {
+            background: #2a2a2a;
+            color: #fff;
+            border: 1px solid #444;
+        }
+
+        .sidebar .btn-screen:hover {
+            background: #333;
+        }
+
+        .sidebar .btn-logout {
+            background: #1a1a1a;
+            color: #ff4444;
+            border: 1px solid #442222;
+        }
+
+        .sidebar .btn-logout:hover {
+            background: #2a1a1a;
+        }
+
+        /* Chat Area */
+        .chat-area {
+            flex: 1;
+            background: #111;
+            border-radius: 16px;
+            border: 1px solid #2a2a2a;
+            display: flex;
+            flex-direction: column;
+            min-height: 450px;
+        }
+
+        .chat-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid #2a2a2a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h3 {
+            color: #fff;
+            font-size: 1.1rem;
+        }
+
+        .chat-header .room-info {
+            color: #aaa;
+            font-size: 0.85rem;
+        }
+
+        .messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 400px;
+            min-height: 300px;
+        }
+
+        .message {
+            padding: 10px 16px;
+            background: #1a1a1a;
+            border-radius: 12px;
+            border-left: 3px solid #cc0000;
+            animation: messageIn 0.3s ease;
+        }
+
+        @keyframes messageIn {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .message strong {
+            color: #cc0000;
+        }
+
+        .message .time {
+            font-size: 0.7rem;
+            color: #666;
+            margin-left: 10px;
+        }
+
+        .message.system {
+            border-left-color: #ffaa00;
+            background: #1a1a1a;
+            color: #ffaa00;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .chat-input {
+            padding: 15px 20px;
+            border-top: 1px solid #2a2a2a;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px 16px;
+            background: #0b0b0b;
+            border: 1px solid #333;
+            border-radius: 60px;
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .chat-input input:focus {
+            border-color: #cc0000;
+        }
+
+        .chat-input button {
+            padding: 12px 28px;
+            background: #cc0000;
+            border: none;
+            border-radius: 60px;
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .chat-input button:hover {
+            background: #dd1111;
+        }
+
+        /* ============================================
+                   TOAST (NOTIFICAÇÕES)
+                ============================================ */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1a1a1a;
+            border: 1px solid #cc0000;
+            color: #f0f0f0;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.8);
+            z-index: 999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            text-align: center;
+            max-width: 90%;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        .toast.success {
+            border-color: #00cc66;
+        }
+
+        .toast.error {
+            border-color: #cc0000;
+        }
+
+        /* ============================================
+                   RESPONSIVO
+                ============================================ */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem 1rem;
+                border-radius: 32px;
+            }
+
+            .dashboard {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                flex-direction: row;
+                flex-wrap: wrap;
+                padding: 15px;
+            }
+
+            .sidebar .user-info {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                padding-bottom: 0;
+                border-bottom: none;
+            }
+
+            .sidebar .user-info img {
+                width: 50px;
+                height: 50px;
+                margin-bottom: 0;
+            }
+
+            .sidebar .user-info h3 {
+                font-size: 1rem;
+            }
+
+            .sidebar .online-users {
+                display: none;
+            }
+
+            .sidebar .btn-call,
+            .sidebar .btn-screen,
+            .sidebar .btn-logout {
+                flex: 1;
+                padding: 8px;
+                font-size: 0.75rem;
+                min-width: 80px;
+            }
+
+            .brand-name {
+                font-size: 2.2rem;
+            }
+
+            .logo-img {
+                width: 60px;
+                height: 60px;
+            }
+
+            .header::before,
+            .header::after {
+                font-size: 1.5rem;
+            }
+
+            .auth-container {
+                padding: 10px;
+            }
+
+            .chat-area {
+                min-height: 350px;
+            }
+
+            .messages {
+                max-height: 300px;
+                min-height: 200px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .brand-name {
+                font-size: 1.6rem;
+            }
+
+            .logo-img {
+                width: 50px;
+                height: 50px;
+            }
+
+            .subtitle {
+                font-size: 0.75rem;
+                padding: 0.3rem 1rem;
+            }
+
+            .container {
+                padding: 1rem 0.8rem;
+                border-radius: 24px;
+            }
+
+            .sidebar .btn-call,
+            .sidebar .btn-screen,
+            .sidebar .btn-logout {
+                font-size: 0.65rem;
+                padding: 6px;
+                min-width: 60px;
+            }
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cc0000;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #dd1111;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    FUNDO COM BOTS
+    ============================================ -->
+    <div class="bots-bg">
+        <div class="bot-particle">🤖</div>
+        <div class="bot-particle">🤖</div>
+        <div class="bot-particle">🤖</div>
+        <div class="bot-particle">🤖</div>
+        <div class="bot-particle">🤖</div>
+        <div class="bot-particle">🤖</div>
+        <div class="bot-particle">🤖</div>
+        <div class="bot-particle">🤖</div>
+        <div class="bot-particle">🤖</div>
+        <div class="bot-particle">🤖</div>
+        <div class="bot-particle">🤖</div>
+        <div class="bot-particle">🤖</div>
+        <div class="bot-particle">🤖</div>
+        <div class="bot-particle">🤖</div>
+        <div class="bot-particle">🤖</div>
+    </div>
+
+    <!-- ============================================
+    CONTAINER PRINCIPAL
+    ============================================ -->
+    <div class="container">
+
+        <!-- HEADER -->
+        <div class="header">
+            <div class="logo-container">
+                <img src="https://i.postimg.cc/3xrZrWJH/Chat-GPT-Image-22-de-jul-de-2026-23-04-02.png" alt="Logo" class="logo-img">
+                <h1 class="brand-name">Discor-BOT</h1>
+            </div>
+            <div class="subtitle">
+                <span>✦</span> A MELHOR OPÇÃO PARA SEU DISCORD <span>✦</span>
+            </div>
+        </div>
+
+        <!-- ============================================
+        PÁGINA DE LOGIN
+        ============================================ -->
+        <div id="loginPage" class="page active">
+            <div class="auth-container">
+                <h2>🔐 Entrar</h2>
+                <p>Faça login para acessar o servidor</p>
+
+                <form id="loginForm">
+                    <input type="text" id="loginUsername" placeholder="👤 Usuário" required>
+                    <input type="password" id="loginPassword" placeholder="🔑 Senha" required>
+                    <button type="submit" class="btn-primary" id="loginBtn">Entrar</button>
+                </form>
+
+                <div class="auth-link">
+                    Não tem conta? <a href="#" onclick="showRegister()">Criar conta</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================
+        PÁGINA DE REGISTRO
+        ============================================ -->
+        <div id="registerPage" class="page">
+            <div class="auth-container">
+                <h2>📝 Criar Conta</h2>
+                <p>Registre-se para começar</p>
+
+                <form id="registerForm">
+                    <input type="text" id="regUsername" placeholder="👤 Usuário" required>
+                    <input type="email" id="regEmail" placeholder="📧 Email" required>
+                    <input type="password" id="regPassword" placeholder="🔑 Senha" required>
+                    <input type="password" id="regConfirm" placeholder="✅ Confirmar Senha" required>
+                    <button type="submit" class="btn-primary" id="registerBtn">Criar Conta</button>
+                </form>
+
+                <div class="auth-link">
+                    Já tem conta? <a href="#" onclick="showLogin()">Entrar</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================
+        DASHBOARD
+        ============================================ -->
+        <div id="dashboardPage" class="page">
+            <div class="dashboard">
+
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <div class="user-info">
+                        <img id="userAvatar" src="default.png" alt="Avatar">
+                        <h3 id="userName">Carregando...</h3>
+                        <span class="status">🟢 Online</span>
+                    </div>
+
+                    <div class="online-users">
+                        <h4>👥 Online (<span id="onlineCount">0</span>)</h4>
+                        <div id="userList"></div>
+                    </div>
+
+                    <button onclick="startCall()" class="btn-call">📞 Chamada</button>
+                    <button onclick="shareScreen()" class="btn-screen">🖥️ Tela</button>
+                    <button onclick="logout()" class="btn-logout">🚪 Sair</button>
+                </div>
+
+                <!-- Chat -->
+                <div class="chat-area">
+                    <div class="chat-header">
+                        <h3># Sala Geral</h3>
+                        <span class="room-info">💬 Chat ao vivo</span>
+                    </div>
+
+                    <div class="messages" id="messages">
+                        <div class="message system">📢 Bem-vindo ao Discor-BOT!</div>
+                        <div class="message system">💡 Digite sua primeira mensagem abaixo.</div>
+                    </div>
+
+                    <div class="chat-input">
+                        <input type="text" id="messageInput" placeholder="Digite sua mensagem..." onkeypress="if(event.key==='Enter') sendMessage()">
+                        <button onclick="sendMessage()">Enviar</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ============================================
+    TOAST
+    ============================================ -->
+    <div id="toast" class="toast"></div>
+
+    <!-- ============================================
+    SCRIPT
+    ============================================ -->
+    <script>
+        // ============================================
+        // CONFIGURAÇÕES
+        // ============================================
+
+        // URL da API (backend) - Mude para seu servidor
+        const API_URL = 'https://discor-bot-api.shardweb.app';
+        // const API_URL = 'http://localhost:3000'; // Para testes local
+
+        // URL do WebSocket
+        const WS_URL = 'wss://discor-bot-python.shardweb.app';
+        // const WS_URL = 'ws://localhost:8765'; // Para testes local
+
+        // ============================================
+        // VARIÁVEIS GLOBAIS
+        // ============================================
+
+        let socket = null;
+        let currentUser = null;
+        let token = null;
+        let reconnectAttempts = 0;
+        const MAX_RECONNECT = 5;
+
+        // Elementos
+        const loginPage = document.getElementById('loginPage');
+        const registerPage = document.getElementById('registerPage');
+        const dashboardPage = document.getElementById('dashboardPage');
+        const messagesDiv = document.getElementById('messages');
+        const userList = document.getElementById('userList');
+        const onlineCount = document.getElementById('onlineCount');
+        const userName = document.getElementById('userName');
+        const userAvatar = document.getElementById('userAvatar');
+
+        // ============================================
+        // FUNÇÕES DE TOAST
+        // ============================================
+
+        function showToast(message, isSuccess = true) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast show ' + (isSuccess ? 'success' : 'error');
+            clearTimeout(toast._timeout);
+            toast._timeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 5000);
+        }
+
+        // ============================================
+        // FUNÇÕES DE NAVEGAÇÃO
+        // ============================================
+
+        function showLogin() {
+            loginPage.classList.add('active');
+            registerPage.classList.remove('active');
+            dashboardPage.classList.remove('active');
+        }
+
+        function showRegister() {
+            registerPage.classList.add('active');
+            loginPage.classList.remove('active');
+            dashboardPage.classList.remove('active');
+        }
+
+        function showDashboard() {
+            loginPage.classList.remove('active');
+            registerPage.classList.remove('active');
+            dashboardPage.classList.add('active');
+        }
+
+        // ============================================
+        // AUTENTICAÇÃO
+        // ============================================
+
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            const btn = document.getElementById('loginBtn');
+
+            if (!username || !password) {
+                showToast('❌ Preencha todos os campos!', false);
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = '⏳ Entrando...';
+
+            try {
+                const response = await fetch(`${API_URL}/api/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    token = data.token;
+                    currentUser = data.user;
+                    localStorage.setItem('token', token);
+                    localStorage.setItem('user', JSON.stringify(currentUser));
+                    connectSocket();
+                    showDashboard();
+                    updateUserInfo();
+                    showToast('✅ Bem-vindo de volta, ' + currentUser.displayName + '!', true);
+                } else {
+                    showToast('❌ ' + (data.error || 'Erro ao fazer login'), false);
+                }
+            } catch (error) {
+                showToast('❌ Erro ao conectar ao servidor', false);
+                console.error('Erro:', error);
+            }
+
+            btn.disabled = false;
+            btn.textContent = 'Entrar';
+        });
+
+        // Registro
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('regUsername').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const confirm = document.getElementById('regConfirm').value;
+            const btn = document.getElementById('registerBtn');
+
+            if (!username || !email || !password || !confirm) {
+                showToast('❌ Preencha todos os campos!', false);
+                return;
+            }
+
+            if (password !== confirm) {
+                showToast('❌ Senhas não coincidem!', false);
+                return;
+            }
+
+            if (password.length < 6) {
+                showToast('❌ A senha deve ter pelo menos 6 caracteres!', false);
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = '⏳ Criando...';
+
+            try {
+                const response = await fetch(`${API_URL}/api/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showToast('✅ Conta criada com sucesso! Faça login.', true);
+                    showLogin();
+                    document.getElementById('loginUsername').value = username;
+                } else {
+                    showToast('❌ ' + (data.error || 'Erro ao criar conta'), false);
+                }
+            } catch (error) {
+                showToast('❌ Erro ao conectar ao servidor', false);
+                console.error('Erro:', error);
+            }
+
+            btn.disabled = false;
+            btn.textContent = 'Criar Conta';
+        });
+
+        // ============================================
+        // WEBSOCKET
+        // ============================================
+
+        function connectSocket() {
+            try {
+                socket = new WebSocket(WS_URL);
+
+                socket.onopen = () => {
+                    console.log('✅ Conectado ao WebSocket');
+                    reconnectAttempts = 0;
+
+                    // Envia ID do usuário
+                    socket.send(JSON.stringify({
+                        userId: currentUser.id.toString()
+                    }));
+
+                    // Entra na sala geral
+                    setTimeout(() => {
+                        socket.send(JSON.stringify({
+                            type: 'join_room',
+                            roomId: '1'
+                        }));
+                    }, 500);
+                };
+
+                socket.onmessage = (event) => {
+                    try {
+                        const data = JSON.parse(event.data);
+                        handleSocketMessage(data);
+                    } catch (e) {
+                        console.error('Erro ao processar mensagem:', e);
+                    }
+                };
+
+                socket.onclose = () => {
+                    console.log('🔌 WebSocket desconectado');
+                    if (reconnectAttempts < MAX_RECONNECT) {
+                        reconnectAttempts++;
+                        setTimeout(connectSocket, 3000 * reconnectAttempts);
+                        showToast('🔄 Tentando reconectar...', false);
+                    } else {
+                        showToast('❌ Conexão perdida. Recarregue a página.', false);
+                    }
+                };
+
+                socket.onerror = (error) => {
+                    console.error('❌ Erro no WebSocket:', error);
+                    showToast('❌ Erro na conexão', false);
+                };
